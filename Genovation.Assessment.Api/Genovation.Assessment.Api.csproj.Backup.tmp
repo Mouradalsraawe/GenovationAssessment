@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Genovation.Assessment.Application\Genovation.Assessment.Application.csproj" />
+    <ProjectReference Include="..\Genovation.Assessment.Infrastructure\Genovation.Assessment.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

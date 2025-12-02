@@ -1,0 +1,14 @@
+D:\GenovationAssessment\Genovation.Assessment.Infrastructure\bin\Debug\net8.0\Genovation.Assessment.Infrastructure.deps.json
+D:\GenovationAssessment\Genovation.Assessment.Infrastructure\bin\Debug\net8.0\Genovation.Assessment.Infrastructure.runtimeconfig.json
+D:\GenovationAssessment\Genovation.Assessment.Infrastructure\bin\Debug\net8.0\Genovation.Assessment.Infrastructure.dll
+D:\GenovationAssessment\Genovation.Assessment.Infrastructure\bin\Debug\net8.0\Genovation.Assessment.Infrastructure.pdb
+D:\GenovationAssessment\Genovation.Assessment.Infrastructure\obj\Debug\net8.0\Genovation.Assessment.Infrastructure.csproj.AssemblyReference.cache
+D:\GenovationAssessment\Genovation.Assessment.Infrastructure\obj\Debug\net8.0\Genovation.Assessment.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\GenovationAssessment\Genovation.Assessment.Infrastructure\obj\Debug\net8.0\Genovation.Assessment.Infrastructure.AssemblyInfoInputs.cache
+D:\GenovationAssessment\Genovation.Assessment.Infrastructure\obj\Debug\net8.0\Genovation.Assessment.Infrastructure.AssemblyInfo.cs
+D:\GenovationAssessment\Genovation.Assessment.Infrastructure\obj\Debug\net8.0\Genovation.Assessment.Infrastructure.csproj.CoreCompileInputs.cache
+D:\GenovationAssessment\Genovation.Assessment.Infrastructure\obj\Debug\net8.0\Genovation.Assessment.Infrastructure.dll
+D:\GenovationAssessment\Genovation.Assessment.Infrastructure\obj\Debug\net8.0\refint\Genovation.Assessment.Infrastructure.dll
+D:\GenovationAssessment\Genovation.Assessment.Infrastructure\obj\Debug\net8.0\Genovation.Assessment.Infrastructure.pdb
+D:\GenovationAssessment\Genovation.Assessment.Infrastructure\obj\Debug\net8.0\Genovation.Assessment.Infrastructure.genruntimeconfig.cache
+D:\GenovationAssessment\Genovation.Assessment.Infrastructure\obj\Debug\net8.0\ref\Genovation.Assessment.Infrastructure.dll

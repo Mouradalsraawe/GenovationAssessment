@@ -1,0 +1,15 @@
+D:\GenovationAssessment\Genovation.Assessment.Application\bin\Debug\net9.0\Genovation.Assessment.Application.deps.json
+D:\GenovationAssessment\Genovation.Assessment.Application\bin\Debug\net9.0\Genovation.Assessment.Application.dll
+D:\GenovationAssessment\Genovation.Assessment.Application\bin\Debug\net9.0\Genovation.Assessment.Application.pdb
+D:\GenovationAssessment\Genovation.Assessment.Application\bin\Debug\net9.0\Genovation.Assessment.Infrastructure.dll
+D:\GenovationAssessment\Genovation.Assessment.Application\bin\Debug\net9.0\Genovation.Assessment.Infrastructure.pdb
+D:\GenovationAssessment\Genovation.Assessment.Application\obj\Debug\net9.0\Genovation.Assessment.Application.csproj.AssemblyReference.cache
+D:\GenovationAssessment\Genovation.Assessment.Application\obj\Debug\net9.0\Genovation.Assessment.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\GenovationAssessment\Genovation.Assessment.Application\obj\Debug\net9.0\Genovation.Assessment.Application.AssemblyInfoInputs.cache
+D:\GenovationAssessment\Genovation.Assessment.Application\obj\Debug\net9.0\Genovation.Assessment.Application.AssemblyInfo.cs
+D:\GenovationAssessment\Genovation.Assessment.Application\obj\Debug\net9.0\Genovation.Assessment.Application.csproj.CoreCompileInputs.cache
+D:\GenovationAssessment\Genovation.Assessment.Application\obj\Debug\net9.0\Genovati.4647718C.Up2Date
+D:\GenovationAssessment\Genovation.Assessment.Application\obj\Debug\net9.0\Genovation.Assessment.Application.dll
+D:\GenovationAssessment\Genovation.Assessment.Application\obj\Debug\net9.0\refint\Genovation.Assessment.Application.dll
+D:\GenovationAssessment\Genovation.Assessment.Application\obj\Debug\net9.0\Genovation.Assessment.Application.pdb
+D:\GenovationAssessment\Genovation.Assessment.Application\obj\Debug\net9.0\ref\Genovation.Assessment.Application.dll
