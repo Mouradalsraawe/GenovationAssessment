@@ -1,4 +1,9 @@
 import {
+  BrowserModule,
+  DomRendererFactory2
+} from "./chunk-6DBBDF22.js";
+import "./chunk-CAZ7A4PS.js";
+import {
   AUTO_STYLE,
   AnimationGroupPlayer,
   AnimationMetadataType,
@@ -6,15 +11,10 @@ import {
   sequence,
   style,
   ɵPRE_STYLE
-} from "./chunk-Y2JMIXNB.js";
-import {
-  BrowserModule,
-  DomRendererFactory2
-} from "./chunk-IHHQM2VF.js";
-import "./chunk-UGRXO4EN.js";
+} from "./chunk-BOVOB77Q.js";
 import {
   DOCUMENT
-} from "./chunk-L4L632M7.js";
+} from "./chunk-MKKBL6MN.js";
 import {
   ANIMATION_MODULE_TYPE,
   Inject,
@@ -29,11 +29,11 @@ import {
   ɵɵdefineInjector,
   ɵɵdefineNgModule,
   ɵɵinject
-} from "./chunk-7XA6G6KX.js";
+} from "./chunk-VT6ONNYP.js";
 import {
   __objRest,
   __spreadValues
-} from "./chunk-S35MAB2V.js";
+} from "./chunk-7PP4ZR3C.js";
 
 // node_modules/@angular/animations/fesm2022/browser.mjs
 var LINE_START = "\n - ";

@@ -1,13 +1,13 @@
 import {
   NgControl,
   NgModel
-} from "./chunk-QGXUTJ6Y.js";
-import {
-  PrimeNGConfig
-} from "./chunk-WIWBIRGV.js";
+} from "./chunk-5QSMK5A7.js";
 import {
   CommonModule
-} from "./chunk-L4L632M7.js";
+} from "./chunk-MKKBL6MN.js";
+import {
+  PrimeNGConfig
+} from "./chunk-ETZVDOAW.js";
 import {
   ChangeDetectorRef,
   Directive,
@@ -27,8 +27,8 @@ import {
   ɵɵdefineNgModule,
   ɵɵdirectiveInject,
   ɵɵlistener
-} from "./chunk-7XA6G6KX.js";
-import "./chunk-S35MAB2V.js";
+} from "./chunk-VT6ONNYP.js";
+import "./chunk-7PP4ZR3C.js";
 
 // node_modules/primeng/fesm2022/primeng-inputtextarea.mjs
 var InputTextarea = class _InputTextarea {

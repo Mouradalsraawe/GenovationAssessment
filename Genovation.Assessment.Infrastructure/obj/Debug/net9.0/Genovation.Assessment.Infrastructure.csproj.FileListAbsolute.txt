@@ -12,3 +12,18 @@ D:\GenovationAssessment\Genovation.Assessment.Infrastructure\obj\Debug\net9.0\re
 D:\GenovationAssessment\Genovation.Assessment.Infrastructure\obj\Debug\net9.0\Genovation.Assessment.Infrastructure.pdb
 D:\GenovationAssessment\Genovation.Assessment.Infrastructure\obj\Debug\net9.0\Genovation.Assessment.Infrastructure.genruntimeconfig.cache
 D:\GenovationAssessment\Genovation.Assessment.Infrastructure\obj\Debug\net9.0\ref\Genovation.Assessment.Infrastructure.dll
+D:\From Git\GenovationAssessment\Genovation.Assessment.Infrastructure\bin\Debug\net9.0\Genovation.Assessment.Infrastructure.deps.json
+D:\From Git\GenovationAssessment\Genovation.Assessment.Infrastructure\bin\Debug\net9.0\Genovation.Assessment.Infrastructure.runtimeconfig.json
+D:\From Git\GenovationAssessment\Genovation.Assessment.Infrastructure\bin\Debug\net9.0\Genovation.Assessment.Infrastructure.dll
+D:\From Git\GenovationAssessment\Genovation.Assessment.Infrastructure\bin\Debug\net9.0\Genovation.Assessment.Infrastructure.pdb
+D:\From Git\GenovationAssessment\Genovation.Assessment.Infrastructure\obj\Debug\net9.0\Genovation.Assessment.Infrastructure.csproj.AssemblyReference.cache
+D:\From Git\GenovationAssessment\Genovation.Assessment.Infrastructure\obj\Debug\net9.0\Genovation.Assessment.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\From Git\GenovationAssessment\Genovation.Assessment.Infrastructure\obj\Debug\net9.0\Genovation.Assessment.Infrastructure.AssemblyInfoInputs.cache
+D:\From Git\GenovationAssessment\Genovation.Assessment.Infrastructure\obj\Debug\net9.0\Genovation.Assessment.Infrastructure.AssemblyInfo.cs
+D:\From Git\GenovationAssessment\Genovation.Assessment.Infrastructure\obj\Debug\net9.0\Genovation.Assessment.Infrastructure.csproj.CoreCompileInputs.cache
+D:\From Git\GenovationAssessment\Genovation.Assessment.Infrastructure\obj\Debug\net9.0\Genovation.Assessment.Infrastructure.sourcelink.json
+D:\From Git\GenovationAssessment\Genovation.Assessment.Infrastructure\obj\Debug\net9.0\Genovation.Assessment.Infrastructure.dll
+D:\From Git\GenovationAssessment\Genovation.Assessment.Infrastructure\obj\Debug\net9.0\refint\Genovation.Assessment.Infrastructure.dll
+D:\From Git\GenovationAssessment\Genovation.Assessment.Infrastructure\obj\Debug\net9.0\Genovation.Assessment.Infrastructure.pdb
+D:\From Git\GenovationAssessment\Genovation.Assessment.Infrastructure\obj\Debug\net9.0\Genovation.Assessment.Infrastructure.genruntimeconfig.cache
+D:\From Git\GenovationAssessment\Genovation.Assessment.Infrastructure\obj\Debug\net9.0\ref\Genovation.Assessment.Infrastructure.dll

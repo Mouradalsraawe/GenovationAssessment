@@ -1,14 +1,14 @@
 import {
-  PrimeTemplate,
-  SharedModule
-} from "./chunk-WIWBIRGV.js";
-import {
   CommonModule,
   NgClass,
   NgIf,
   NgStyle,
   NgTemplateOutlet
-} from "./chunk-L4L632M7.js";
+} from "./chunk-MKKBL6MN.js";
+import {
+  PrimeTemplate,
+  SharedModule
+} from "./chunk-ETZVDOAW.js";
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -41,8 +41,8 @@ import {
   ɵɵtemplate,
   ɵɵtext,
   ɵɵtextInterpolate
-} from "./chunk-7XA6G6KX.js";
-import "./chunk-S35MAB2V.js";
+} from "./chunk-VT6ONNYP.js";
+import "./chunk-7PP4ZR3C.js";
 
 // node_modules/primeng/fesm2022/primeng-tag.mjs
 var _c0 = ["*"];

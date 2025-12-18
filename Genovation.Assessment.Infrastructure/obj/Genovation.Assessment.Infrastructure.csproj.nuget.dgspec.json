@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Genovation Assessment\\Genovation.Assessment.Infrastructure\\Genovation.Assessment.Infrastructure.csproj": {}
+    "D:\\From Git\\GenovationAssessment\\Genovation.Assessment.Infrastructure\\Genovation.Assessment.Infrastructure.csproj": {}
   },
   "projects": {
-    "D:\\Genovation Assessment\\Genovation.Assessment.Infrastructure\\Genovation.Assessment.Infrastructure.csproj": {
+    "D:\\From Git\\GenovationAssessment\\Genovation.Assessment.Infrastructure\\Genovation.Assessment.Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Genovation Assessment\\Genovation.Assessment.Infrastructure\\Genovation.Assessment.Infrastructure.csproj",
+        "projectUniqueName": "D:\\From Git\\GenovationAssessment\\Genovation.Assessment.Infrastructure\\Genovation.Assessment.Infrastructure.csproj",
         "projectName": "Genovation.Assessment.Infrastructure",
-        "projectPath": "D:\\Genovation Assessment\\Genovation.Assessment.Infrastructure\\Genovation.Assessment.Infrastructure.csproj",
+        "projectPath": "D:\\From Git\\GenovationAssessment\\Genovation.Assessment.Infrastructure\\Genovation.Assessment.Infrastructure.csproj",
         "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-        "outputPath": "D:\\Genovation Assessment\\Genovation.Assessment.Infrastructure\\obj\\",
+        "outputPath": "D:\\From Git\\GenovationAssessment\\Genovation.Assessment.Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -52,17 +52,17 @@
           "dependencies": {
             "Microsoft.EntityFrameworkCore": {
               "target": "Package",
-              "version": "[7.*, )"
+              "version": "[9.0.0, )"
             },
             "Microsoft.EntityFrameworkCore.Design": {
               "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
               "suppressParent": "All",
               "target": "Package",
-              "version": "[7.*, )"
+              "version": "[9.0.0, )"
             },
             "Microsoft.EntityFrameworkCore.Sqlite": {
               "target": "Package",
-              "version": "[7.*, )"
+              "version": "[9.0.0, )"
             }
           },
           "imports": [

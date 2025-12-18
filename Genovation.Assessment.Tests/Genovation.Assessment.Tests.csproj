@@ -9,7 +9,7 @@
 
   <ItemGroup>
     <PackageReference Include="coverlet.collector" Version="6.0.2" />
-    <PackageReference Include="FluentAssertions" Version="8.8.0" />
+    <PackageReference Include="FluentAssertions" Version="8.0.1" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
     <PackageReference Include="Moq" Version="4.20.72" />
     <PackageReference Include="xunit" Version="2.9.2" />
@@ -21,7 +21,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Genovation.Assessment.Api\Genovation.Assessment.Api.csproj" />
     <ProjectReference Include="..\Genovation.Assessment.Application\Genovation.Assessment.Application.csproj" />
+    <ProjectReference Include="..\Genovation.Assessment.Infrastructure\Genovation.Assessment.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

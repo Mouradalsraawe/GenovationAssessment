@@ -4,6 +4,7 @@ using Genovation.Assessment.Infrastructure.Entities;
 using Genovation.Assessment.Infrastructure.Repositories;
 using Genovation.Assessment.Application.Interfaces;
 using Genovation.Assessment.Application.Services;
+using Genovation.Assessment.Api.Middleware;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -15,10 +16,11 @@ var builder = WebApplication.CreateBuilder(args);
 
 var configuration = builder.Configuration;
 
-
+// Database Configuration
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(configuration.GetConnectionString("DefaultConnection") ?? "Data Source=assessment.db"));
 
+// Repository & Service Registration
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<IUserService, UserService>();
@@ -56,19 +58,58 @@ builder.Services.AddAuthentication(options =>
     };
 });
 
+// Role-Based Authorization Policies
+// - AdminOnly: Restricted to Admin role (user management, product CUD operations)
+// - Authenticated: Any authenticated user (view operations)
 builder.Services.AddAuthorization(options =>
 {
-    options.AddPolicy("AdminOnly", p => p.RequireRole("Admin"));
+    options.AddPolicy("AdminOnly", policy => policy.RequireRole("Admin"));
+    options.AddPolicy("UserOnly", policy => policy.RequireRole("User"));
+    options.AddPolicy("AdminOrUser", policy => policy.RequireRole("Admin", "User"));
 });
 
+// Swagger / OpenAPI Configuration
 builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new OpenApiInfo
     {
         Title = "Genovation Assessment API",
-        Version = "v1"
+        Version = "v1",
+        Description = @"
+## RESTful API for Product and User Management
+
+### Authentication
+This API uses **JWT Bearer Token** authentication. 
+
+### Getting Started
+1. Register a new user via `POST /api/auth/register`
+2. Login via `POST /api/auth/login` to obtain a JWT token
+3. Use the token in the Authorization header: `Bearer {token}`
+
+### Role-Based Access Control
+- **Admin**: Full access to all endpoints (CRUD on Products and Users)
+- **User**: Read access to Products, limited access to own User profile
+
+### Default Credentials (Development)
+- Admin: `admin` / `Admin123!`
+- User: `user` / `User123!`
+",
+        Contact = new OpenApiContact
+        {
+            Name = "Genovation Assessment",
+            Email = "support@example.com"
+        }
     });
 
+    // Include XML comments for better documentation
+    var xmlFilename = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
+    var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFilename);
+    if (File.Exists(xmlPath))
+    {
+        c.IncludeXmlComments(xmlPath);
+    }
+
+    // JWT Bearer Authentication
     var jwtSecurityScheme = new OpenApiSecurityScheme
     {
         Name = "Authorization",
@@ -76,7 +117,7 @@ builder.Services.AddSwaggerGen(c =>
         Scheme = "bearer",
         BearerFormat = "JWT",
         In = ParameterLocation.Header,
-        Description = "Enter JWT Bearer token"
+        Description = "Enter your JWT token obtained from /api/auth/login"
     };
 
     c.AddSecurityDefinition("Bearer", jwtSecurityScheme);
@@ -85,7 +126,6 @@ builder.Services.AddSwaggerGen(c =>
         {
             new OpenApiSecurityScheme
             {
-                
                 Reference = new OpenApiReference
                 {
                     Id = "Bearer",
@@ -133,10 +173,8 @@ using (var scope = app.Services.CreateScope())
     }
 }
 
-if (app.Environment.IsDevelopment())
-{
-    app.UseDeveloperExceptionPage();
-}
+// Global exception handling - must be first in pipeline
+app.UseGlobalExceptionHandling();
 
 app.UseCors("AllowAll");
 app.UseSwagger();
@@ -165,6 +203,8 @@ catch (ReflectionTypeLoadException ex)
 
     foreach (var le in ex.LoaderExceptions)
     {
+        if (le == null) continue;
+        
         if (le is System.IO.FileNotFoundException fnf)
         {
             logger.LogError("FileNotFoundException: {Message}  FileName: {FileName}", fnf.Message, fnf.FileName);

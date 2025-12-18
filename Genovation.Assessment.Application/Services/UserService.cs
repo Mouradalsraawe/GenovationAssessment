@@ -1,8 +1,10 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
+using Genovation.Assessment.Application.Dtos;
 using Genovation.Assessment.Application.Interfaces;
 using Genovation.Assessment.Infrastructure.Entities;
 using Genovation.Assessment.Infrastructure.Repositories;
@@ -56,6 +58,52 @@ namespace Genovation.Assessment.Application.Services
             var all = await _userRepo.GetAllAsync();
             return all.FirstOrDefault(u => u.Username.Equals(username, StringComparison.OrdinalIgnoreCase));
         }
+
+        // CRUD operations
+        public async Task<IEnumerable<UserDto>> GetAllAsync()
+        {
+            var users = await _userRepo.GetAllAsync();
+            return users.Select(u => new UserDto(u.Id, u.Username, u.Email, u.Role, u.CreatedAt));
+        }
+
+        public async Task<UserDto?> GetByIdAsync(Guid id)
+        {
+            var user = await _userRepo.GetAsync(id);
+            return user == null ? null : new UserDto(user.Id, user.Username, user.Email, user.Role, user.CreatedAt);
+        }
+
+        public async Task<bool> UpdateAsync(Guid id, UpdateUserDto dto)
+        {
+            var user = await _userRepo.GetAsync(id);
+            if (user == null) return false;
+
+            // Check for duplicate username/email (excluding current user)
+            var all = (await _userRepo.GetAllAsync()).ToList();
+            if (all.Any(u => u.Id != id && u.Username.Equals(dto.Username, StringComparison.OrdinalIgnoreCase)))
+                return false;
+            if (all.Any(u => u.Id != id && u.Email.Equals(dto.Email, StringComparison.OrdinalIgnoreCase)))
+                return false;
+
+            user.Username = dto.Username;
+            user.Email = dto.Email;
+            if (!string.IsNullOrEmpty(dto.Role))
+                user.Role = dto.Role;
+
+            _userRepo.Update(user);
+            await _userRepo.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<bool> DeleteAsync(Guid id)
+        {
+            var user = await _userRepo.GetAsync(id);
+            if (user == null) return false;
+
+            _userRepo.Remove(user);
+            await _userRepo.SaveChangesAsync();
+            return true;
+        }
+
         private static void CreatePasswordHash(string password, out byte[] hash, out byte[] salt)
         {
             using var hmac = new HMACSHA512();

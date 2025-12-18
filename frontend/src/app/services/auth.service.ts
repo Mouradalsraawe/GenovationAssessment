@@ -1,8 +1,8 @@
 import { Injectable, signal, computed } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { Observable, tap } from 'rxjs';
-import { LoginRequest, RegisterRequest, LoginResponse, TokenPayload } from '../models/auth.model';
+import { Observable, tap, map } from 'rxjs';
+import { LoginRequest, RegisterRequest, LoginResponse, LoginResponseData, ApiResponse, TokenPayload } from '../models/auth.model';
 import { environment } from '../../environments/environment';
 
 @Injectable({
@@ -22,16 +22,23 @@ export class AuthService {
   ) {}
 
   login(credentials: LoginRequest): Observable<LoginResponse> {
-    return this.http.post<LoginResponse>(`${environment.apiUrl}/Auth/login`, credentials)
+    return this.http.post<ApiResponse<LoginResponseData>>(`${environment.apiUrl}/Auth/login`, credentials)
       .pipe(
+        map(response => {
+          // Extract token from ApiResponse wrapper
+          const token = response.data?.token || '';
+          return { token };
+        }),
         tap(response => {
-          this.setToken(response.token);
+          if (response.token) {
+            this.setToken(response.token);
+          }
         })
       );
   }
 
-  register(data: RegisterRequest): Observable<void> {
-    return this.http.post<void>(`${environment.apiUrl}/Auth/register`, data);
+  register(data: RegisterRequest): Observable<ApiResponse<void>> {
+    return this.http.post<ApiResponse<void>>(`${environment.apiUrl}/Auth/register`, data);
   }
 
   logout(): void {

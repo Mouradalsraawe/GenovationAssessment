@@ -1,11 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { InputTextModule } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
 import { PasswordModule } from 'primeng/password';
-import { DropdownModule } from 'primeng/dropdown';
 import { MessageService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
 import { AuthService } from '../../services/auth.service';
@@ -15,12 +14,11 @@ import { AuthService } from '../../services/auth.service';
   standalone: true,
   imports: [
     CommonModule,
-    FormsModule,
+    ReactiveFormsModule,
     RouterLink,
     InputTextModule,
     ButtonModule,
     PasswordModule,
-    DropdownModule,
     ToastModule
   ],
   providers: [MessageService],
@@ -42,7 +40,7 @@ import { AuthService } from '../../services/auth.service';
           <p class="subtitle">Join us and start managing products</p>
         </div>
         
-        <form (ngSubmit)="onRegister()" class="register-form">
+        <form [formGroup]="registerForm" (ngSubmit)="onRegister()" class="register-form">
           <div class="form-group">
             <label class="form-label-custom" for="username">
               <i class="pi pi-user"></i> Username
@@ -51,12 +49,25 @@ import { AuthService } from '../../services/auth.service';
               type="text"
               pInputText
               id="username"
-              [(ngModel)]="username"
-              name="username"
+              formControlName="username"
               class="w-100"
-              placeholder="Choose a username"
-              [disabled]="loading"
+              placeholder="Choose a username (3-50 characters)"
+              [class.ng-invalid]="isFieldInvalid('username')"
             />
+            <div class="validation-messages" *ngIf="isFieldInvalid('username')">
+              <small class="error" *ngIf="registerForm.get('username')?.errors?.['required']">
+                <i class="pi pi-exclamation-circle"></i> Username is required
+              </small>
+              <small class="error" *ngIf="registerForm.get('username')?.errors?.['minlength']">
+                <i class="pi pi-exclamation-circle"></i> Minimum 3 characters required
+              </small>
+              <small class="error" *ngIf="registerForm.get('username')?.errors?.['maxlength']">
+                <i class="pi pi-exclamation-circle"></i> Maximum 50 characters allowed
+              </small>
+              <small class="error" *ngIf="registerForm.get('username')?.errors?.['pattern']">
+                <i class="pi pi-exclamation-circle"></i> Only letters, numbers, and underscores allowed
+              </small>
+            </div>
           </div>
           
           <div class="form-group">
@@ -67,12 +78,19 @@ import { AuthService } from '../../services/auth.service';
               type="email"
               pInputText
               id="email"
-              [(ngModel)]="email"
-              name="email"
+              formControlName="email"
               class="w-100"
-              placeholder="Enter your email"
-              [disabled]="loading"
+              placeholder="Enter your email address"
+              [class.ng-invalid]="isFieldInvalid('email')"
             />
+            <div class="validation-messages" *ngIf="isFieldInvalid('email')">
+              <small class="error" *ngIf="registerForm.get('email')?.errors?.['required']">
+                <i class="pi pi-exclamation-circle"></i> Email is required
+              </small>
+              <small class="error" *ngIf="registerForm.get('email')?.errors?.['email']">
+                <i class="pi pi-exclamation-circle"></i> Please enter a valid email address
+              </small>
+            </div>
           </div>
           
           <div class="form-group">
@@ -81,38 +99,65 @@ import { AuthService } from '../../services/auth.service';
             </label>
             <p-password
               id="password"
-              [(ngModel)]="password"
-              name="password"
+              formControlName="password"
               [feedback]="true"
               [toggleMask]="true"
               styleClass="w-100"
               inputStyleClass="w-100"
               placeholder="Create a strong password"
-              [disabled]="loading"
+              [class.ng-invalid]="isFieldInvalid('password')"
             ></p-password>
+            <div class="validation-messages" *ngIf="isFieldInvalid('password')">
+              <small class="error" *ngIf="registerForm.get('password')?.errors?.['required']">
+                <i class="pi pi-exclamation-circle"></i> Password is required
+              </small>
+              <small class="error" *ngIf="registerForm.get('password')?.errors?.['minlength']">
+                <i class="pi pi-exclamation-circle"></i> Minimum 8 characters required
+              </small>
+              <small class="error" *ngIf="registerForm.get('password')?.errors?.['pattern']">
+                <i class="pi pi-exclamation-circle"></i> Must contain uppercase, lowercase, number, and special character
+              </small>
+            </div>
+            <div class="password-requirements" *ngIf="!isFieldInvalid('password')">
+              <small>Password must contain:</small>
+              <ul>
+                <li [class.valid]="hasMinLength()">At least 8 characters</li>
+                <li [class.valid]="hasUppercase()">One uppercase letter</li>
+                <li [class.valid]="hasLowercase()">One lowercase letter</li>
+                <li [class.valid]="hasNumber()">One number</li>
+                <li [class.valid]="hasSpecial()">One special character (!&#64;#$%^&*)</li>
+              </ul>
+            </div>
           </div>
           
           <div class="form-group">
-            <label class="form-label-custom" for="role">
-              <i class="pi pi-shield"></i> Role
+            <label class="form-label-custom" for="confirmPassword">
+              <i class="pi pi-lock"></i> Confirm Password
             </label>
-            <p-dropdown
-              id="role"
-              [(ngModel)]="role"
-              name="role"
-              [options]="roles"
-              optionLabel="label"
-              optionValue="value"
-              placeholder="Select a role"
+            <p-password
+              id="confirmPassword"
+              formControlName="confirmPassword"
+              [feedback]="false"
+              [toggleMask]="true"
               styleClass="w-100"
-              [disabled]="loading"
-            ></p-dropdown>
+              inputStyleClass="w-100"
+              placeholder="Confirm your password"
+              [class.ng-invalid]="isFieldInvalid('confirmPassword')"
+            ></p-password>
+            <div class="validation-messages" *ngIf="isFieldInvalid('confirmPassword')">
+              <small class="error" *ngIf="registerForm.get('confirmPassword')?.errors?.['required']">
+                <i class="pi pi-exclamation-circle"></i> Please confirm your password
+              </small>
+              <small class="error" *ngIf="registerForm.get('confirmPassword')?.errors?.['passwordMismatch']">
+                <i class="pi pi-exclamation-circle"></i> Passwords do not match
+              </small>
+            </div>
           </div>
           
           <button
             type="submit"
             class="btn-primary-custom w-100 mt-4"
-            [disabled]="loading || !isValid()"
+            [disabled]="loading || registerForm.invalid"
           >
             <span *ngIf="!loading">
               <i class="pi pi-user-plus me-2"></i> Create Account
@@ -121,6 +166,11 @@ import { AuthService } from '../../services/auth.service';
               <i class="pi pi-spinner pi-spin me-2"></i> Creating...
             </span>
           </button>
+
+          <div class="form-summary" *ngIf="registerForm.invalid && registerForm.touched">
+            <i class="pi pi-info-circle"></i>
+            Please fix the errors above to continue
+          </div>
         </form>
         
         <div class="register-footer">
@@ -140,6 +190,7 @@ import { AuthService } from '../../services/auth.service';
       padding: 2rem;
       position: relative;
       overflow: hidden;
+      background: #0f172a;
     }
     
     .register-background {
@@ -187,7 +238,7 @@ import { AuthService } from '../../services/auth.service';
       border-radius: 24px;
       padding: 3rem;
       width: 100%;
-      max-width: 440px;
+      max-width: 480px;
       position: relative;
       z-index: 1;
       box-shadow: 
@@ -197,7 +248,7 @@ import { AuthService } from '../../services/auth.service';
     
     .register-header {
       text-align: center;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2rem;
     }
     
     .logo {
@@ -209,17 +260,20 @@ import { AuthService } from '../../services/auth.service';
       align-items: center;
       justify-content: center;
       margin: 0 auto 1.5rem;
-      
-      i {
-        font-size: 2rem;
-        color: white;
-      }
+    }
+
+    .logo i {
+      font-size: 2rem;
+      color: white;
     }
     
     h1 {
       font-size: 2rem;
       font-weight: 700;
       margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #f1f5f9, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
     
     .subtitle {
@@ -239,10 +293,111 @@ import { AuthService } from '../../services/auth.service';
       color: #94a3b8;
       font-weight: 500;
       font-size: 0.9rem;
-      
-      i {
-        font-size: 0.85rem;
-      }
+    }
+
+    .form-label-custom i {
+      font-size: 0.85rem;
+      color: #14b8a6;
+    }
+
+    .validation-messages {
+      margin-top: 8px;
+    }
+
+    .error {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #f87171;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .error i {
+      font-size: 12px;
+    }
+
+    .password-requirements {
+      margin-top: 12px;
+      padding: 12px;
+      background: rgba(20, 184, 166, 0.1);
+      border-radius: 8px;
+      border: 1px solid rgba(20, 184, 166, 0.2);
+    }
+
+    .password-requirements small {
+      color: #94a3b8;
+      font-size: 12px;
+    }
+
+    .password-requirements ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      list-style: none;
+    }
+
+    .password-requirements li {
+      color: #64748b;
+      font-size: 12px;
+      margin-bottom: 4px;
+      position: relative;
+    }
+
+    .password-requirements li::before {
+      content: '○';
+      position: absolute;
+      left: -16px;
+      color: #64748b;
+    }
+
+    .password-requirements li.valid {
+      color: #14b8a6;
+    }
+
+    .password-requirements li.valid::before {
+      content: '●';
+      color: #14b8a6;
+    }
+
+    .form-summary {
+      margin-top: 16px;
+      padding: 12px;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 8px;
+      color: #fca5a5;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary-custom {
+      width: 100%;
+      padding: 14px 24px;
+      background: linear-gradient(135deg, #14b8a6, #0891b2);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary-custom:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(20, 184, 166, 0.4);
+    }
+
+    .btn-primary-custom:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
     }
     
     :host ::ng-deep {
@@ -255,15 +410,19 @@ import { AuthService } from '../../services/auth.service';
         color: #f1f5f9;
         font-size: 1rem;
         transition: all 0.3s ease;
-        
-        &:enabled:focus {
-          border-color: #14b8a6;
-          box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2);
-        }
-        
-        &::placeholder {
-          color: #64748b;
-        }
+      }
+
+      .p-inputtext:enabled:focus {
+        border-color: #14b8a6;
+        box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2);
+      }
+
+      .p-inputtext.ng-invalid.ng-touched {
+        border-color: #ef4444;
+      }
+
+      .p-inputtext::placeholder {
+        color: #64748b;
       }
       
       .p-password {
@@ -271,47 +430,6 @@ import { AuthService } from '../../services/auth.service';
         
         .p-password-input {
           width: 100%;
-        }
-      }
-      
-      .p-dropdown {
-        width: 100%;
-        background: #0f172a;
-        border: 1px solid #334155;
-        border-radius: 12px;
-        
-        .p-dropdown-label {
-          padding: 14px 18px;
-          color: #f1f5f9;
-        }
-        
-        &:not(.p-disabled):hover {
-          border-color: #14b8a6;
-        }
-        
-        &:not(.p-disabled).p-focus {
-          border-color: #14b8a6;
-          box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2);
-        }
-      }
-      
-      .p-dropdown-panel {
-        background: #1e293b;
-        border: 1px solid #334155;
-        
-        .p-dropdown-items {
-          .p-dropdown-item {
-            color: #f1f5f9;
-            
-            &:hover {
-              background: rgba(20, 184, 166, 0.1);
-            }
-            
-            &.p-highlight {
-              background: rgba(20, 184, 166, 0.2);
-              color: #14b8a6;
-            }
-          }
         }
       }
     }
@@ -322,62 +440,104 @@ import { AuthService } from '../../services/auth.service';
       padding-top: 1.5rem;
       border-top: 1px solid #334155;
       color: #94a3b8;
-      
-      .link-primary {
-        color: #14b8a6;
-        text-decoration: none;
-        font-weight: 600;
-        transition: all 0.3s ease;
-        
-        &:hover {
-          color: #0d9488;
-          text-decoration: underline;
-        }
-      }
+    }
+
+    .register-footer .link-primary {
+      color: #14b8a6;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .register-footer .link-primary:hover {
+      color: #0d9488;
+      text-decoration: underline;
     }
     
-    .w-100 {
-      width: 100%;
-    }
-    
-    .mt-4 {
-      margin-top: 1.5rem;
-    }
-    
-    .me-2 {
-      margin-right: 0.5rem;
-    }
+    .w-100 { width: 100%; }
+    .mt-4 { margin-top: 1.5rem; }
+    .me-2 { margin-right: 0.5rem; }
   `]
 })
 export class RegisterComponent {
   private authService = inject(AuthService);
   private router = inject(Router);
   private messageService = inject(MessageService);
+  private fb = inject(FormBuilder);
 
-  username = '';
-  email = '';
-  password = '';
-  role = 'User';
   loading = false;
 
-  roles = [
-    { label: 'User', value: 'User' },
-    { label: 'Admin', value: 'Admin' }
-  ];
+  registerForm: FormGroup = this.fb.group({
+    username: ['', [
+      Validators.required,
+      Validators.minLength(3),
+      Validators.maxLength(50),
+      Validators.pattern(/^[a-zA-Z0-9_]+$/)
+    ]],
+    email: ['', [
+      Validators.required,
+      Validators.email
+    ]],
+    password: ['', [
+      Validators.required,
+      Validators.minLength(8),
+      Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*]).+$/)
+    ]],
+    confirmPassword: ['', [
+      Validators.required
+    ]]
+  }, { validators: this.passwordMatchValidator });
 
-  isValid(): boolean {
-    return !!(this.username && this.email && this.password && this.role);
+  passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
+    const password = control.get('password');
+    const confirmPassword = control.get('confirmPassword');
+    
+    if (password && confirmPassword && password.value !== confirmPassword.value) {
+      confirmPassword.setErrors({ passwordMismatch: true });
+      return { passwordMismatch: true };
+    }
+    return null;
+  }
+
+  isFieldInvalid(fieldName: string): boolean {
+    const field = this.registerForm.get(fieldName);
+    return !!(field && field.invalid && (field.dirty || field.touched));
+  }
+
+  // Password strength helpers
+  hasMinLength(): boolean {
+    return (this.registerForm.get('password')?.value?.length || 0) >= 8;
+  }
+
+  hasUppercase(): boolean {
+    return /[A-Z]/.test(this.registerForm.get('password')?.value || '');
+  }
+
+  hasLowercase(): boolean {
+    return /[a-z]/.test(this.registerForm.get('password')?.value || '');
+  }
+
+  hasNumber(): boolean {
+    return /\d/.test(this.registerForm.get('password')?.value || '');
+  }
+
+  hasSpecial(): boolean {
+    return /[!@#$%^&*]/.test(this.registerForm.get('password')?.value || '');
   }
 
   onRegister(): void {
-    if (!this.isValid()) return;
+    if (this.registerForm.invalid) {
+      this.registerForm.markAllAsTouched();
+      return;
+    }
     
     this.loading = true;
+    const formValue = this.registerForm.value;
+    
     this.authService.register({
-      username: this.username,
-      email: this.email,
-      password: this.password,
-      role: this.role
+      username: formValue.username,
+      email: formValue.email,
+      password: formValue.password
     }).subscribe({
       next: () => {
         this.messageService.add({
@@ -400,4 +560,3 @@ export class RegisterComponent {
     });
   }
 }
-

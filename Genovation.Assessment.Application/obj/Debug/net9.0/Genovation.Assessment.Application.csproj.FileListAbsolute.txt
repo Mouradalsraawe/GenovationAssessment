@@ -13,3 +13,19 @@ D:\GenovationAssessment\Genovation.Assessment.Application\obj\Debug\net9.0\Genov
 D:\GenovationAssessment\Genovation.Assessment.Application\obj\Debug\net9.0\refint\Genovation.Assessment.Application.dll
 D:\GenovationAssessment\Genovation.Assessment.Application\obj\Debug\net9.0\Genovation.Assessment.Application.pdb
 D:\GenovationAssessment\Genovation.Assessment.Application\obj\Debug\net9.0\ref\Genovation.Assessment.Application.dll
+D:\From Git\GenovationAssessment\Genovation.Assessment.Application\bin\Debug\net9.0\Genovation.Assessment.Application.deps.json
+D:\From Git\GenovationAssessment\Genovation.Assessment.Application\bin\Debug\net9.0\Genovation.Assessment.Application.dll
+D:\From Git\GenovationAssessment\Genovation.Assessment.Application\bin\Debug\net9.0\Genovation.Assessment.Application.pdb
+D:\From Git\GenovationAssessment\Genovation.Assessment.Application\bin\Debug\net9.0\Genovation.Assessment.Infrastructure.dll
+D:\From Git\GenovationAssessment\Genovation.Assessment.Application\bin\Debug\net9.0\Genovation.Assessment.Infrastructure.pdb
+D:\From Git\GenovationAssessment\Genovation.Assessment.Application\obj\Debug\net9.0\Genovation.Assessment.Application.csproj.AssemblyReference.cache
+D:\From Git\GenovationAssessment\Genovation.Assessment.Application\obj\Debug\net9.0\Genovation.Assessment.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\From Git\GenovationAssessment\Genovation.Assessment.Application\obj\Debug\net9.0\Genovation.Assessment.Application.AssemblyInfoInputs.cache
+D:\From Git\GenovationAssessment\Genovation.Assessment.Application\obj\Debug\net9.0\Genovation.Assessment.Application.AssemblyInfo.cs
+D:\From Git\GenovationAssessment\Genovation.Assessment.Application\obj\Debug\net9.0\Genovation.Assessment.Application.csproj.CoreCompileInputs.cache
+D:\From Git\GenovationAssessment\Genovation.Assessment.Application\obj\Debug\net9.0\Genovation.Assessment.Application.sourcelink.json
+D:\From Git\GenovationAssessment\Genovation.Assessment.Application\obj\Debug\net9.0\Genovati.4647718C.Up2Date
+D:\From Git\GenovationAssessment\Genovation.Assessment.Application\obj\Debug\net9.0\Genovation.Assessment.Application.dll
+D:\From Git\GenovationAssessment\Genovation.Assessment.Application\obj\Debug\net9.0\refint\Genovation.Assessment.Application.dll
+D:\From Git\GenovationAssessment\Genovation.Assessment.Application\obj\Debug\net9.0\Genovation.Assessment.Application.pdb
+D:\From Git\GenovationAssessment\Genovation.Assessment.Application\obj\Debug\net9.0\ref\Genovation.Assessment.Application.dll
